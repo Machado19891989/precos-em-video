@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preços</title>
+    <link rel="icon" href="cropped-fav-32x32.webp" sizes="32x32">
+    <link rel="stylesheet" href="style.css">
+    <!-- Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SOMEHASH" crossorigin="anonymous">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #0033ff;
+            --dark: #30426b;
+            --light: #f8fafc;
+            --gray: #c4a973;
+        }
+
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            color: var(--dark);
+            background-color: var(--secondary);
+            line-height: 1.6;
+
+        }
+
+        /* Navbar */
+        #navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 10%;
+            background: white;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        #navbar ul {
+            display: flex;
+            list-style: none;
+        }
+
+        #navbar a {
+            text-decoration: none;
+            color: var(--dark);
+            margin-left: 2rem;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        #navbar a:hover {
+            color: var(--primary);
+        }
+
+        /* Sections */
+        .section {
+            padding: 100px 10%;
+            text-align: center;
+        }
+
+        .alt-bg {
+            background: var(--light);
+        }
+
+        /* Hero */
+        .hero {
+            height: 100vh;
+            background-size: cover;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image: url(fundo.jpg);
+            margin-top: 80px;
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                background-image: none;
+                /* Remove a imagem */
+                background-color: #333;
+                /* Escolha a cor desejada aqui */
+                height: auto;
+                /* Opcional: ajusta a altura para o conteúdo no celular */
+                min-height: 100vh;
+            }
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .card {
+            padding: 2rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        /* Form */
+        #contactForm {
+            max-width: 500px;
+            margin: 2rem auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        #contactForm input {
+            padding: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(99, 102, 241, 0.4);
+        }
+
+        /* Animação de Revelação */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+            
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .price-card {
+            border: 1px solid #ddd;
+        }
+
+        .price-card.featured {
+            border: 2px solid #6366f1;
+            transform: scale(1.05);
+        }
+
+        .price {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #6366f1;
+            margin: 15px 0;
+        }
+
+        .price-card ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 20px;
+        }
+
+        /* Seleciona tanto os links quanto os cards diretos dentro da grid */
+        .grid .card,
+        .grid a {
+            transition: transform 0.3s ease;
+            /* Suaviza o movimento */
+            display: block;
+            /* Garante que o link se comporte como bloco */
+            text-decoration: none;
+        }
+
+        .grid .card:hover,
+        .grid a:hover {
+            transform: scale(1.05);
+            /* Aumenta o tamanho em 5% */
+            z-index: 10;
+            /* Garante que o card fique por cima dos outros ao crescer */
+        }
+
+        a {
+            list-style: none;
+            text-decoration: none;
+            color: #6366f1;
+        }
+
+        /*hamburger*/
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .menu-toggle span {
+            width: 30px;
+            height: 3px;
+            background-color: var(--dark, #333);
+            transition: 0.3s;
+        }
+
+        /* Configurações para Celular (Até 768px) */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+                /* Mostra o botão no celular */
+            }
+
+            #navbar ul {
+                display: none;
+                /* Esconde a lista por padrão */
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                /* Aparece logo abaixo da navbar */
+                left: 0;
+                width: 100%;
+                background-color: white;
+                padding: 1rem 0;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+                
+            }
+
+            /* Classe que o JS vai adicionar para abrir o menu */
+            #navbar ul.active {
+                display: flex;
+            }
+
+            #navbar a {
+                margin: 1rem 10%;
+                /* Espaçamento lateral nos links mobile */
+                display: block;
+            }
+        }
+      h2{
+        color: #fff;
+      }
+      .logo{
+        font-weight: bolder;
+        font-size: 30px;
+      }
+    </style>
+</head>
+
+<body>
+
+    <nav id="navbar">
+        <div class="logo">PREÇOS</div>
+        <ul>
+            <li><a href="#home">Início</a></li>
+            <li><a href="#features">Videos de treinamentos</a></li>
+            <li><a href="#about">Tem ideias?</a></li>
+            <li><a href="#testimonials">Sobre</a></li>
+        </ul>
+        <div class="menu-toggle" id="mobile-menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+    <style>
+        .rev{
+            margin-bottom: -30%;
+        }
+    </style>
+        <!-- 1. HERO -->
+        <header id="home" class="section hero">
+            <div class="content rev">
+                <h1 class="reveal">Programação e Preços</h1>
+                <p class="reveal">Seu local de estudos.</p> <br>
+                <a href="#features" class="btn reveal">Quero Saber Mais</a>
+            </div>
+        </header>
+  
+    <!-- 2. FEATURES -->
+    <section id="features" class="section">
+        <h2 class="reveal">Confirmação de Generos</h2>
+        <div class="grid">
+            <a href="https://www.youtube.com/" target="_blank">
+                <div class="card reveal">
+                    <i class="fas fa-rocket"></i>
+                    <h3>Video 01</h3>
+                    <p>Performance otimizada para máxima conversão.</p>
+                </div>
+            </a>
+            <a href="https://www.youtube.com/" target="_blank">
+                <div class="card reveal">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Video 02</h3>
+                    <p>Proteção total para seus dados e clientes.</p>
+                </div>
+            </a>
+            <a href="https://www.youtube.com/" target="_blank">
+                <div class="card reveal">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Video 03</h3>
+                    <p>Pronto para crescer junto com o seu negócio.</p>
+                </div>
+            </a>
+            <a href="https://www.youtube.com/" target="_blank">
+                <div class="card reveal">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Video 04</h3>
+                    <p>Pronto para crescer junto com o seu negócio.</p>
+                </div>
+            </a>
+            <a href="https://www.youtube.com/" target="_blank">
+                <div class="card reveal">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Video 05</h3>
+                    <p>Pronto para crescer junto com o seu negócio.</p>
+                </div>
+            </a>
+            <a href="https://www.youtube.com/" target="_blank">
+                <div class="card reveal">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Video 06</h3>
+                    <p>Pronto para crescer junto com o seu negócio.</p>
+                </div>
+            </a>
+            <a href="https://www.youtube.com/" target="_blank">
+                <div class="card reveal">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Video 07</h3>
+                    <p>Pronto para crescer junto com o seu negócio.</p>
+                </div>
+            </a>
+        </div>
+    </section>
+    <section class="section">
+        <h2 class="reveal">Confirmação de falhas</h2>
+            <div class="grid">
+                <a href="https://youtu.be/3yGlkgAQ8Vc" target="_blank">
+                <div class="card reveal">
+                    <i class="fas fa-rocket"></i>
+                    <h3>Maria Geovanna</h3>
+                    <p>Treinamento de confirmação de falhas.</p>
+                </div>
+        </a>
+            <a href="https://youtu.be/3yGlkgAQ8Vc" target="_blank">
+                <div class="card reveal">
+                    <i class="fas fa-rocket"></i>
+                    <h3>Maria Geovanna</h3>
+                    <p>Treinamento de confirmação de falhas.</p>
+                </div>
+        </a>
+         <a href="https://youtu.be/3yGlkgAQ8Vc" target="_blank">
+                <div class="card reveal">
+                    <i class="fas fa-rocket"></i>
+                    <h3>Maria Geovanna</h3>
+                    <p>Treinamento de confirmação de falhas.</p>
+                </div>
+        </a>
+         <a href="https://youtu.be/3yGlkgAQ8Vc" target="_blank">
+                <div class="card reveal">
+                    <i class="fas fa-rocket"></i>
+                    <h3>Maria Geovanna</h3>
+                    <p>Treinamento de confirmação de falhas.</p>
+                </div>
+        </a>
+        </div>
+    </section>
+    <section class="section">
+        <h2 class="reveal">Vantagens Exclusivas</h2>
+        <div class="grid">
+            <div class="card reveal">
+                <i class="fas fa-rocket"></i>
+                <h3>Velocidade</h3>
+                <p>Performance otimizada para máxima conversão.</p>
+            </div>
+            <div class="card reveal">
+                <i class="fas fa-shield-alt"></i>
+                <h3>Segurança</h3>
+                <p>Proteção total para seus dados e clientes.</p>
+            </div>
+            <div class="card reveal">
+                <i class="fas fa-chart-line"></i>
+                <h3>Escalabilidade</h3>
+                <p>Pronto para crescer junto com o seu negócio.</p>
+            </div>
+        </div>
+    </section>
+    <section class="section">
+        <h2 class="reveal">Vantagens Exclusivas</h2>
+        <div class="grid">
+            <div class="card reveal">
+                <i class="fas fa-rocket"></i>
+                <h3>Velocidade</h3>
+                <p>Performance otimizada para máxima conversão.</p>
+            </div>
+            <div class="card reveal">
+                <i class="fas fa-shield-alt"></i>
+                <h3>Segurança</h3>
+                <p>Proteção total para seus dados e clientes.</p>
+            </div>
+            <div class="card reveal">
+                <i class="fas fa-chart-line"></i>
+                <h3>Escalabilidade</h3>
+                <p>Pronto para crescer junto com o seu negócio.</p>
+            </div>
+        </div>
+    </section>
+    <section class="section">
+        <h2 class="reveal">Vantagens Exclusivas</h2>
+        <div class="grid">
+            <div class="card reveal">
+                <i class="fas fa-rocket"></i>
+                <h3>Velocidade</h3>
+                <p>Performance otimizada para máxima conversão.</p>
+            </div>
+            <div class="card reveal">
+                <i class="fas fa-shield-alt"></i>
+                <h3>Segurança</h3>
+                <p>Proteção total para seus dados e clientes.</p>
+            </div>
+            <div class="card reveal">
+                <i class="fas fa-chart-line"></i>
+                <h3>Escalabilidade</h3>
+                <p>Pronto para crescer junto com o seu negócio.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. SOBRE -->
+    <section id="about" class="section alt-bg">
+        <div class="about-container reveal">
+            <h2>Sobre o Projeto</h2>
+            <p>Unimos design minimalista com tecnologia de ponta para criar interfaces que convertem curiosos em
+                clientes fiéis.</p>
+        </div>
+    </section>
+
+    <!-- 4. TESTIMONIALS -->
+    <section id="testimonials" class="section">
+        <h2 class="reveal">Tem ideias?</h2>
+        <div class="testimonial-card reveal">
+            <p>"Entra em contato com a Jess e o Silvino para elaborar um plano e execução que colocamos aqui assim que
+                tiver pronto."</p>
+            <span>- Email <br>- Email</span>
+        </div>
+    </section>
+
+ <!-- 5. CONTATO -->
+    <section id="contact" class="section alt-bg">
+        <h2 class="reveal">Fale Conosco</h2>
+        <form id="contactForm" class="reveal">
+            <input type="text" id="name" placeholder="Seu Nome" required>
+            <input type="email" id="email" placeholder="Seu E-mail" required>
+            <button type="submit" class="btn">Enviar Mensagem</button>
+        </form>
+    </section>
+    <div class="footer-bottom">
+        <p>&copy; 2026 Todos os direitos reservados | Desenvolvido por Você</p>
+    </div>
+
+   <script src="js.js"></script>
+</body>
+
+</html>
